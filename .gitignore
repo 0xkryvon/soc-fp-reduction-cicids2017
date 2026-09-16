@@ -1,0 +1,13 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+*.pkl
+*.joblib
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+venv/
+.env
+.DS_Store
