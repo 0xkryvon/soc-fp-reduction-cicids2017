@@ -9,6 +9,14 @@ CICIDS2017 CSVs are known to have:
 import glob
 import pandas as pd
 import numpy as np
+from sklearn.model_selection import train_test_split
+
+
+# A port can be a useful feature in a deployed flow detector, but CICIDS2017
+# attack scenarios are strongly tied to a few destination ports.  Excluding it
+# gives a less scenario-specific comparison and matches the project notebook's
+# documented feature policy.
+DEFAULT_EXCLUDED_FEATURES = ["Label", "label_binary", "label_multiclass", "Destination Port"]
 
 
 def load_raw(raw_dir: str = "data/raw") -> pd.DataFrame:
@@ -72,3 +80,47 @@ def multiclass_labels(
 ) -> pd.Series:
     """Convenience wrapper: rare-class-bucketed labels for the multi-class track."""
     return bucket_rare_classes(df, label_col=label_col, min_count=min_count)
+
+
+def feature_matrix(
+    df: pd.DataFrame, excluded_features: list[str] | None = None
+) -> pd.DataFrame:
+    """Return numeric detection features under the documented feature policy."""
+    excluded = DEFAULT_EXCLUDED_FEATURES if excluded_features is None else excluded_features
+    missing = set(excluded).difference(df.columns)
+    # Label-derived columns are optional while this helper is also useful in EDA.
+    missing.difference_update({"label_binary", "label_multiclass"})
+    if missing:
+        raise KeyError(f"Expected columns missing from data: {sorted(missing)}")
+    X = df.drop(columns=[name for name in excluded if name in df.columns])
+    non_numeric = X.select_dtypes(exclude=np.number).columns.tolist()
+    if non_numeric:
+        raise ValueError(f"Non-numeric feature columns remain: {non_numeric}")
+    return X
+
+
+def split_indices(
+    stratify_labels: pd.Series,
+    test_size: float = 0.2,
+    validation_size: float = 0.1,
+    random_state: int = 42,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Create one stratified train/validation/test partition for every target.
+
+    Splitting indices once prevents a subtle but serious misalignment caused by
+    independently splitting binary and multiclass labels.
+    """
+    if not 0 < test_size < 1 or not 0 < validation_size < 1 - test_size:
+        raise ValueError("test_size and validation_size must be positive and sum to less than 1")
+    indices = np.arange(len(stratify_labels))
+    train_val_idx, test_idx = train_test_split(
+        indices, test_size=test_size, stratify=stratify_labels, random_state=random_state
+    )
+    validation_fraction = validation_size / (1 - test_size)
+    train_idx, validation_idx = train_test_split(
+        train_val_idx,
+        test_size=validation_fraction,
+        stratify=stratify_labels.iloc[train_val_idx],
+        random_state=random_state,
+    )
+    return train_idx, validation_idx, test_idx
