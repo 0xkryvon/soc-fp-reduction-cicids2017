@@ -8,3 +8,4 @@ seaborn>=0.12
 jupyter
 elasticsearch>=8.0
 tqdm
+pytest
