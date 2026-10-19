@@ -20,8 +20,15 @@ def train_random_forest(X_train, y_train, n_estimators=200, random_state=42, **k
     return model
 
 
-def train_xgboost(X_train, y_train, n_estimators=300, max_depth=6,
-                   learning_rate=0.1, random_state=42, **kwargs):
+def train_xgboost(
+    X_train,
+    y_train,
+    n_estimators=300,
+    max_depth=6,
+    learning_rate=0.1,
+    random_state=42,
+    **kwargs
+):
     """Train XGBoost with scale_pos_weight derived from the training label ratio."""
     scale_pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
     model = XGBClassifier(

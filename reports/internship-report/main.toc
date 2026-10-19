@@ -1,0 +1,40 @@
+\babel@toc {english}{}\relax 
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Acknowledgements}{i}{chapter*.1}%
+\contentsline {chapter}{Abstract}{ii}{chapter*.2}%
+\contentsline {chapter}{General Introduction}{1}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Host Organization and Internship Setting}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}ENAGEO -- National Geophysics Company}{2}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Company history and key milestones}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Mission, vision, and strategic objectives}{2}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Business activities and services}{3}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}Organization and organizational chart}{3}{subsection.1.1.4}%
+\contentsline {subsection}{\numberline {1.1.5}Locations, workforce, and operating context}{4}{subsection.1.1.5}%
+\contentsline {section}{\numberline {1.2}Internship department and work environment}{4}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Internship details}{5}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Work organization}{5}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Problem Statement and Objectives}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Problem statement}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Objectives addressed}{6}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Scope and assumptions}{6}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Data and Methodology}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}CICIDS2017 dataset}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Preprocessing}{9}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Models and baseline}{9}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Supervised learning}{9}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Unsupervised anomaly detection}{10}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Rule-based detection}{10}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Evaluation protocol and metrics}{10}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Prototype Implementation}{11}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Software architecture}{11}{section.4.1}%
+\contentsline {section}{\numberline {4.2}SIEM visualization integration}{11}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Enhancement and demonstration notebooks}{13}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Results, Discussion, and Limitations}{14}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Supervised model results}{14}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Held-out test comparison}{14}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Indicative analyst workload estimate}{16}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Limitations}{16}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Future work}{17}{section.5.5}%
+\contentsline {chapter}{General Conclusion}{18}{chapter*.7}%
+\contentsline {chapter}{\numberline {A}Project Technologies and Deliverables}{19}{appendix.A}%
+\contentsline {chapter}{References}{20}{appendix*.8}%
