@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.10.7)  19 OCT 2026 18:44
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.10.7)  19 OCT 2026 22:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1051,8 +1051,8 @@ Overfull \hbox (9.85756pt too wide) in paragraph at lines 118--119
 eophysics (including gravime-
  []
 
-File: ../Organigramme Macrostructure ENAGEO .pdf Graphic file (type pdf)
-<use ../Organigramme Macrostructure ENAGEO .pdf, page 1>
+File: images/Organigramme Macrostructure ENAGEO .pdf Graphic file (type pdf)
+<use images/Organigramme Macrostructure ENAGEO .pdf, page 1>
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1116,7 +1116,7 @@ Chapter 4.
 
 ]
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <10.95> on input line 197.
+(Font)              <10.95> on input line 200.
 File: images/predicted-alerts.png Graphic file (type bmp)
 <images/predicted-alerts.png>
 
@@ -1138,7 +1138,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [13]
 Chapter 5.
 
-Overfull \hbox (9.2799pt too wide) in paragraph at lines 217--223
+Overfull \hbox (9.2799pt too wide) in paragraph at lines 220--226
 \TU/lmr/m/n/12 The following table reproduces saved output from \TU/lmtt/m/n/12
  05_evaluation_and_comparison.ipynb\TU/lmr/m/n/12 .
  []
@@ -1179,26 +1179,64 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 ]
 Appendix A.
 
-Underfull \hbox (badness 10000) in paragraph at lines 263--263
+Underfull \hbox (badness 10000) in paragraph at lines 266--266
 []|\TU/lmr/bx/n/12 Python, pandas,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 263--263
+Underfull \hbox (badness 10000) in paragraph at lines 266--266
 []|\TU/lmr/bx/n/12 Elasticsearch /
  []
 
 [19
 
 ]
-Overfull \hbox (23.32527pt too wide) in paragraph at lines 267--268
+Underfull \hbox (badness 2735) in paragraph at lines 271--272
 []\TU/lmr/m/n/12 ENAGEO, “Our Story,” official company website, [][]$[][][][][]
- [] [] [] [][][] [] [][][][][][] [] [][][] [] [][][][][][][][][][][][] []
+ [] [] [] [][][] [] [][][][][][] [] [][][] []
  []
 
 [20
 
-] (./main.aux)
+]
+Underfull \hbox (badness 10000) in paragraph at lines 282--283
+[]\TU/lmr/m/n/12 scikit-learn developers, “Ensemble methods,” “Model evaluation
+,” and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 282--283
+[][][] [] [][][][][][] [] [][][][][][][] [] [][][][][][][][] [] [][][][]$[][]\T
+U/lmr/m/n/12 ; [][]$[][][][][] [] [] [] [][][][][][][][][][][][][] [] [][][] []
+ [][][][][][] []
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 285--286
+[]\TU/lmr/m/n/12 Project artifact: \TU/lmtt/m/n/12 01_eda.ipynb\TU/lmr/m/n/12 ,
+ \TU/lmtt/m/n/12 02_preprocessing.ipynb\TU/lmr/m/n/12 , and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 290--291
+[]\TU/lmr/m/n/12 Project artifacts: \TU/lmtt/m/n/12 06_enhancements.ipynb\TU/lm
+r/m/n/12 , \TU/lmtt/m/n/12 07_demo_and_impact.ipynb\TU/lmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 3323) in paragraph at lines 290--291
+\TU/lmtt/m/n/12 src/export_to_kibana.py\TU/lmr/m/n/12 , and \TU/lmtt/m/n/12 das
+hboard/docker-compose.yml\TU/lmr/m/n/12 ; saved note-
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[21] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-08-10>
@@ -1207,12 +1245,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 3D6736E24037ABBCC6E4E8E9A81930BC;7073.
  ) 
 Here is how much of TeX's memory you used:
- 29541 strings out of 469768
- 647559 string characters out of 5468454
- 1132524 words of memory out of 5000000
+ 29540 strings out of 469768
+ 647588 string characters out of 5468454
+ 1137524 words of memory out of 5000000
  58064 multiletter control sequences out of 15000+600000
  633804 words of font info for 108 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 92i,13n,109p,1084b,961s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,12n,109p,1101b,961s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (27 pages, 338048 bytes).
+Output written on main.xdv (28 pages, 389016 bytes).
