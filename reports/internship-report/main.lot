@@ -5,7 +5,9 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {3.1}{\ignorespaces Selected class counts after cleaning}}{8}{table.3.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Counts inspected in Kibana for the held-out CICIDS2017 test batch}}{12}{table.4.1}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Counts inspected in Kibana for the held-out CICIDS2017 test batch}}{13}{table.4.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Held-out test comparison after validation threshold calibration}}{14}{table.5.1}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Selected multiclass Random Forest validation results}}{15}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Held-out test comparison after validation threshold calibration}}{16}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Illustrative false-positive workload projection from the demo notebook}}{17}{table.5.3}%
 \addvspace {10\p@ }

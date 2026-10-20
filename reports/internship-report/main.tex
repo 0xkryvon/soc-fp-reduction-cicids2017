@@ -28,6 +28,7 @@
 \usepackage{float}
 \usepackage{setspace}
 \onehalfspacing
+\setlength{\emergencystretch}{2em}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
 
@@ -83,19 +84,19 @@ Classification and Anomaly Detection to Reduce False Positives in a SOC: A Compa
 \end{tcolorbox}
 \vspace{0.8cm}
 \begin{minipage}[t]{0.48\textwidth}\flushleft\textbf{\large Prepared by:}\\[0.2cm]-- \textbf{BOUDJABOUT Lyes}\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}\flushright\textbf{\large Supervised by:}\\[0.2cm]-- Company supervisor: to be completed\\-- Academic supervisor: to be completed\end{minipage}
+\begin{minipage}[t]{0.48\textwidth}\flushright\textbf{\large Company supervisor:}\\[0.2cm]-- MEZEDDEK Redwane\\-- Head of the Computer Networks and Information Systems Department\end{minipage}
 \vfill\textbf{\large Host organization:}\\[0.15cm]
 {\Large\textbf{ENAGEO -- National Geophysics Company}}\\[0.2cm]
-{\normalsize Internship period: to be completed}\\[0.15cm]
+{\normalsize Internship period: September 14--27, 2026}\\[0.15cm]
 {\normalsize School year: 2026--2027}\vspace{0.4cm}\vspace{0.4cm}
 \end{titlepage}
 
 \pagenumbering{roman}
 \chapter*{Acknowledgements}\addcontentsline{toc}{chapter}{Acknowledgements}
-I would like to thank the management of the \textbf{National Geophysics Company (ENAGEO)} for hosting me during this internship and giving me the opportunity to work on a project at the intersection of cybersecurity and data science. I am grateful to my company supervisor and academic advisor for their guidance, feedback, and time throughout the project. I also thank the faculty and staff of the \textbf{National Higher School of Computer Science (ESI)} for the knowledge applied in this work, and my family and friends for their support.
+I would like to thank the management of the \textbf{National Geophysics Company (ENAGEO)} for hosting me during this internship and giving me the opportunity to work on a project at the intersection of cybersecurity and data science. I am grateful to my company supervisor for his guidance, feedback, and time throughout the project. I also thank the faculty and staff of the \textbf{National Higher School of Computer Science (ESI)} for the knowledge applied in this work, and my family and friends for their support.
 
 \chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
-This report describes the design and evaluation of a prototype for reducing false positives during security alert triage. The work uses CICIDS2017, a public labelled network-flow dataset [4, 8], and compares a rule-based baseline with supervised and unsupervised machine-learning approaches. The workflow covers data exploration and cleaning, Random Forest and XGBoost classification of benign traffic versus attacks, Isolation Forest anomaly detection trained on benign traffic, and multiclass attack-family classification. A dedicated comparison calibrates decision thresholds on a validation set to target a common 5\% false-positive rate, then evaluates each approach on a held-out test set. Random Forest and XGBoost achieve recall of about 99.99\% and precision near 80.3\%, while the selected rule baseline detects very few attacks [19]. The repository also includes batch export of predictions to Elasticsearch for Kibana visualization [20]. Results are specific to the dataset and evaluation protocol; they do not constitute validation in a live SOC environment.
+This report describes the design and evaluation of a prototype for reducing false positives during security alert triage. The work uses CICIDS2017, a public labelled network-flow dataset [4, 8], and compares a rule-based baseline with supervised and unsupervised machine-learning approaches. The workflow covers data exploration and cleaning, Random Forest and XGBoost classification of benign traffic versus attacks, Isolation Forest anomaly detection trained on benign traffic, and multiclass attack-family classification. Machine-learning thresholds are calibrated on a validation set to target a 5\% false-positive rate; the rule baseline uses the closest available percentile and reaches 6.28\% FPR on the test set. Random Forest and XGBoost achieve recall of about 99.99\% and precision near 80.3\%, while the selected rule baseline detects very few attacks [19]. The repository also includes batch export of predictions to Elasticsearch for Kibana visualization [20]. Results are specific to the dataset and evaluation protocol; they do not constitute validation in a live SOC environment.
 
 \vspace{0.4cm}\noindent\textbf{Keywords:} ENAGEO, SOC, false positives, CICIDS2017, cybersecurity, Random Forest, XGBoost, Isolation Forest, Elasticsearch, Kibana.
 \tableofcontents\newpage\listoffigures\newpage\listoftables\newpage\pagenumbering{arabic}
@@ -125,14 +126,16 @@ Figure~\ref{fig:enageo-org} reproduces the supplied ENAGEO macrostructure chart 
 \subsection{Locations, workforce, and operating context}
 ENAGEO lists its General Directorate headquarters at BP 140, Industrial Zone, Hassi-Messaoud, Ouargla 30500, Algeria [3]. Its contact page also lists a Common Services Directorate in Ouled Fayet, Algiers [3]. Company operations combine field acquisition crews and technical processing and interpretation activities, with projects across Algeria and international experience in nearby countries [1]. The company website reports a workforce of more than 8,000 employees, including 800 qualified engineers and technicians; this is a company-published figure and may change over time [7].
 \section{Internship department and work environment}
-The supplied macrostructure identifies a Directorate of Informatics and New Information and Communication Technologies (IT and NTIC) under the General Directorate [6]. An internal PDF shared with the intern at the company describes this directorate as including Help Desk and Maintenance, Information Systems, and Systems and Networks departments, and discusses application development and IT support [5]. This is useful organizational context, not confirmation of the placement for the present internship. The current project is an independent offline prototype developed with CICIDS2017, Python, Jupyter, and a local Elasticsearch/Kibana stack; it does not process company traffic or connect to ENAGEO's internal infrastructure [15--20]. The actual host department and any company-provided work arrangements must reflect the present intern's placement.
+The supplied macrostructure identifies a Directorate of Informatics and New Information and Communication Technologies (IT and NTIC) under the General Directorate [6]. An internal PDF shared with the intern at the company describes this directorate as including Help Desk and Maintenance, Information Systems, and Systems and Networks departments, and discusses application development and IT support [5]. The intern's host department was the Computer Networks and Information Systems Department, under the IT and NTIC Directorate. The current project is an independent offline prototype developed with CICIDS2017, Python, Jupyter, and a local Elasticsearch/Kibana stack; it does not process company traffic or connect to ENAGEO's internal infrastructure [15--20].
 \section{Internship details}
 \begin{infobox}[Internship information]\begin{itemize}[leftmargin=*]
 \item Host organization: ENAGEO -- National Geophysics Company.
 \item Academic institution: National Higher School of Computer Science, Algiers.
 \item Program: second year of the Higher Education Cycle (2CS), SIT3 specialization.
 \item Intern: BOUDJABOUT Lyes.
-\item Department, company supervisor, academic advisor, and exact dates: to be completed.
+\item Host department: Computer Networks and Information Systems Department.
+\item Company supervisor: MEZEDDEK Redwane, Head of the Computer Networks and Information Systems Department.
+\item Internship period: September 14--27, 2026.
 \end{itemize}\end{infobox}
 \section{Work organization}
 The repository organizes the work through numbered notebooks covering exploratory data analysis, preprocessing, supervised learning, unsupervised anomaly detection, comparison, model enhancements, and an impact demonstration. Their separately exported PDF reports preserve the executed analyses and outputs that support the results discussed in this report. Reusable operations are implemented in \texttt{src/}, separating experiments from common preparation, modelling, evaluation, and export logic [15--20].
@@ -170,11 +173,11 @@ Preprocessing converts the raw records into a consistent feature matrix while re
 The data are stratified into training, validation, and test partitions with random seed 42. Stratification preserves approximate class proportions across partitions, while the held-out test partition remains separate from model fitting and threshold selection [12]. The saved split contains 1,764,483 training rows, 252,069 validation rows, and 504,139 test rows with 69 numeric features. The notebooks apply scaling and class-imbalance handling; supervised models use balanced class weights for Random Forest and a positive-class weight derived from the label ratio for XGBoost [15, 16].
 \section{Models and baseline}
 \subsection{Supervised learning}
-Supervised classification learns a mapping from examples with known labels to predicted labels [12]. A Random Forest is an ensemble of decision trees trained with randomized samples and feature choices; their predictions are aggregated to produce the final class or score [9, 12]. XGBoost uses gradient-boosted trees: trees are added sequentially to improve the objective, which combines fit to the training labels with regularization [10, 11]. In this project, Random Forest and XGBoost are trained for binary BENIGN/ATTACK classification, and a multiclass Random Forest identifies attack families. A three-fold grid search evaluates 12 XGBoost parameter combinations across tree depth, estimator count, and learning rate [16].
+Supervised classification learns a mapping from examples with known labels to predicted labels [12]. A Random Forest is an ensemble of decision trees trained with randomized samples and feature choices; their predictions are aggregated to produce the final class or score [9, 12]. XGBoost uses gradient-boosted trees: trees are added sequentially to improve the objective, which combines fit to the training labels with regularization [10, 22]. In this project, Random Forest and XGBoost are trained for binary BENIGN/ATTACK classification, and a multiclass Random Forest identifies attack families. A three-fold grid search evaluates 12 XGBoost parameter combinations across tree depth, estimator count, and learning rate [16].
 \subsection{Unsupervised anomaly detection}
 Anomaly detection identifies observations that differ from a reference distribution without requiring attack labels during model fitting. Isolation Forest recursively partitions the feature space using random features and split points; unusual observations tend to be isolated in fewer splits and receive more anomalous scores [11, 12]. Here, it is fitted only on benign training flows. Its score threshold is calibrated using benign validation flows; the test set is not used to select the threshold [17, 19].
 \subsection{Rule-based detection}
-The project-specific baseline is a transparent threshold detector rather than a standards-based IDS rule set. It monitors flow byte rate, flow packet rate, SYN flag count, and forward packet rate. Thresholds are learned from benign training flows. A flow is flagged when any monitored feature exceeds its threshold. The comparison selects the percentile whose validation FPR is closest to 5\% [18, 19].
+The project-specific baseline is a transparent threshold detector rather than a standards-based IDS rule set. It monitors flow byte rate, flow packet rate, SYN flag count, and forward packet rate. Thresholds are learned from benign training flows. A flow is flagged when any monitored feature exceeds its threshold. The comparison selects the percentile whose validation FPR is closest to 5\% from a candidate set of 95, 97, 99, 99.5, and 99.9. The selected 95th percentile produced a validation FPR of 6.39\%; its test FPR was 6.28\%. Therefore the rule baseline did not achieve the same operating point as the score-calibrated machine-learning models [18, 19].
 \section{Evaluation protocol and metrics}
 The final comparison uses a held-out test set. A confusion matrix counts true positives (TP: attacks correctly flagged), false positives (FP: benign flows incorrectly flagged), true negatives (TN: benign flows correctly left unflagged), and false negatives (FN: attacks missed). FPR is FP/(FP+TN); precision is TP/(TP+FP); recall is TP/(TP+FN); and F1 is the harmonic mean of precision and recall. ROC-AUC summarizes how well model scores rank positive examples above negative examples across possible thresholds [12]. Random Forest and XGBoost thresholds are calibrated on validation scores to target a 5\% FPR. Isolation Forest uses its validation-calibrated threshold; rule thresholds are also selected on validation data [17--19].
 
@@ -215,9 +218,20 @@ Additional notebooks examine feature importance, the effect of removing a featur
 
 \chapter{Results, Discussion, and Limitations}
 \section{Supervised model results}
-On the 252,069-row validation set, saved outputs report 99.88\% accuracy for both Random Forest and XGBoost. Random Forest records 237 false positives and 78 false negatives, with ROC-AUC 0.99995. XGBoost records 283 false positives and 19 false negatives, with ROC-AUC 0.99997. Grid search selects depth 8, 300 estimators, and learning rate 0.1; the best cross-validation F1-score is 0.99655. These high scores are specific to this dataset and do not guarantee similar performance on new operational traffic.
+On the 252,069-row validation set, saved outputs report 99.88\% accuracy for both Random Forest and XGBoost. Random Forest records 237 false positives and 78 false negatives, with ROC-AUC 0.99995. XGBoost records 283 false positives and 19 false negatives, with ROC-AUC 0.99997. Grid search selects depth 8, 300 estimators, and learning rate 0.1; the best cross-validation F1-score is 0.99655. These results use the classifiers' default decision cutoff and are validation results [16]. They are specific to this dataset and do not guarantee similar performance on new operational traffic.
+
+The multiclass Random Forest reached 99.56\% validation accuracy, but its macro-averaged F1-score was 0.8459, compared with a weighted F1-score of 0.9965. The gap reflects the strong class imbalance: performance on frequent classes dominates the weighted score. Table~\ref{tab:multiclass} shows selected per-class results, including weaker performance on rare classes [16].
+\begin{table}[H]\centering\small
+\caption{Selected multiclass Random Forest validation results}\label{tab:multiclass}
+\begin{tabular}{lrrr}\toprule Class & Support & Recall & F1-score \\ \midrule
+BENIGN & 209,495 & 99.53\% & 0.9975 \\
+Bot & 195 & 98.97\% & 0.3532 \\
+Other/Rare Attack & 7 & 42.86\% & 0.5455 \\
+Web Attack -- Brute Force & 147 & 69.39\% & 0.7234 \\
+Web Attack -- XSS & 65 & 49.23\% & 0.4324 \\ \bottomrule\end{tabular}\end{table}
+
 \section{Held-out test comparison}
-The following table reproduces saved output from \texttt{05\_evaluation\_and\_comparison.ipynb}. The test set contains 504,139 flows. The supervised classifiers achieve recall close to 100\% and precision near 80.3\%. The rule baseline identifies 507 of 85,148 attacks (0.60\% recall) and produces 26,300 false positives. Isolation Forest reaches 40.60\% recall at an FPR close to 5\% [19].
+The following table reproduces saved output from \path{05_evaluation_and_comparison.ipynb}. The test set contains 504,139 flows. The supervised classifiers achieve recall close to 100\% and precision near 80.3\%. The rule baseline identifies 507 of 85,148 attacks (0.60\% recall) and produces 26,300 false positives. Isolation Forest reaches 40.60\% recall at an FPR close to 5\% [19].
 \begin{table}[H]\centering\small\caption{Held-out test comparison after validation threshold calibration}\label{tab:results}
 \begin{tabular}{lrrrrrrr}\toprule Approach & FP & TP & FPR & Precision & Recall & F1 & ROC-AUC \\\midrule
 Rules & 26,300 & 507 & 6.28\% & 1.89\% & 0.60\% & 0.0091 & 0.4597 \\
@@ -236,10 +250,17 @@ Figure~\ref{fig:alert-composition} separates each detector's alerts into detecte
 \caption{Row-normalized confusion matrices on the held-out test set. Rows are normalized by actual class; cell labels show counts and row percentages.}\label{fig:confusion-matrices}
 \end{figure}
 \section{Indicative analyst workload estimate}
-The \texttt{07\_demo\_and\_impact.ipynb} notebook also projects an alternative operating point: default binary predictions and 95th-percentile rule thresholds, without common FPR calibration. It reports 26,300 false positives for rules, 475 for Random Forest, and 533 for XGBoost, then scales these counts to an assumed 50,000 flows per day and four minutes of triage per alert. This scenario is assumption-based and is not directly comparable with Table~\ref{tab:results}; it is not live traffic or a validated estimate of ENAGEO analyst workload [19].
+The \texttt{07\_demo\_and\_impact.ipynb} notebook projects a separate operating point using default model predictions and 95th-percentile rules; these are not the validation-calibrated thresholds in Table~\ref{tab:results}. It scales held-out false-positive counts to an assumed 50,000 flows per day with the same class mix as the test set, and assumes four minutes of analyst time per false-positive alert. Table~\ref{tab:workload} reports the resulting estimates [20]. These are workload scenarios, not measured SOC outcomes; the notebook does not report the corresponding detection rates at this operating point, so the estimates should not be read as a direct comparison of detector effectiveness.
+\begin{table}[htbp]\centering\small
+\caption{Illustrative false-positive workload projection from the demo notebook}\label{tab:workload}
+\begin{tabular}{lrrr}\toprule Detector & Test FP & Estimated FP/day & Estimated hours/week \\ \midrule
+Rules & 26,300 & 2,608 & 1,217 \\
+Random Forest & 475 & 47 & 22 \\
+XGBoost & 533 & 53 & 25 \\
+Isolation Forest & 32,353 & 3,209 & 1,498 \\ \bottomrule\end{tabular}\end{table}
 \section{Limitations}
 \begin{itemize}[leftmargin=*]
-\item CICIDS2017 is a laboratory dataset; its traffic distribution and scenarios may differ from organizational network traffic.
+\item CICIDS2017 was captured over five days, with attack scenarios scheduled on particular days [4, 8]. The project uses a random stratified row split, so traffic from the same day and attack scenario can occur in training, validation, and test partitions. This can make the held-out scores optimistic for genuinely new attack scenarios; a day- or scenario-based split is needed to assess that generalization risk [15].
 \item The classes are imbalanced, and some attack families have too few records for robust evaluation.
 \item The 5\% FPR is an experimental target, not an operational requirement established with SOC analysts.
 \item Metrics depend on the data split, dataset version, libraries, and trained models. A controlled rerun is needed for reproducibility.
@@ -247,7 +268,7 @@ The \texttt{07\_demo\_and\_impact.ipynb} notebook also projects an alternative o
 \item Dataset flows are not real SOC alerts, and the experiment does not evaluate a complete triage process.
 \end{itemize}
 \section{Future work}
-Next steps could include pinning the software environment and experiment artifacts, recording thresholds and confusion matrices, exporting the Kibana saved objects with their data-view configuration, and evaluating robustness on another dataset or an authorized representative corpus. Real-time streaming, MISP enrichment, and SOAR response automation remain future work and were not implemented.
+Next steps could include pinning the software environment and experiment artifacts, recording thresholds and confusion matrices, exporting the Kibana saved objects with their data-view configuration, and evaluating robustness using day- or scenario-based splits and a separate dataset or authorized representative corpus. Real-time streaming, MISP enrichment, and SOAR response automation remain future work and were not implemented.
 
 \chapter*{General Conclusion}\addcontentsline{toc}{chapter}{General Conclusion}
 This internship produced a prototype for detecting and triaging network flows using CICIDS2017. The work covered exploration and preparation of more than 2.5 million records, two supervised classifiers, an anomaly detector, a rule-based baseline, and comparative evaluation with thresholds calibrated on validation data. In the saved test results, Random Forest and XGBoost provide a much stronger balance than the selected rule baseline under this protocol, while Isolation Forest detects a smaller share of attacks at the chosen false-positive target [19].
@@ -272,7 +293,7 @@ Docker Compose & Local Elasticsearch and Kibana environment definition \\\bottom
 \item ENAGEO, “Seismic Processing,” official company website, \url{https://www.enageo.com/our-services/seismic-processing} (accessed 19 October 2026).
 \item ENAGEO, “Contact,” official company website, \url{https://www.enageo.com/contact} (accessed 19 October 2026).
 \item Canadian Institute for Cybersecurity, CICIDS2017 Dataset: \url{https://www.unb.ca/cic/datasets/ids-2017.html}.
-\item Internal ENAGEO organizational PDF shared with the intern at the company; author and publication date not specified. Used only for general context about the IT and NTIC Directorate; it does not establish details of the present internship.
+\item Internal ENAGEO organizational PDF shared with the intern at the company. Its identifying bibliographic details were not supplied. Used only for general context about the IT and NTIC Directorate; it does not establish details of the present internship.
 \item ENAGEO, macrostructure organizational chart, supplied PDF, reproduced in Figure~\ref{fig:enageo-org}.
 \item ENAGEO, official home page, \url{https://www.enageo.com/} (accessed 19 October 2026). Source of the company-published workforce figure.
 \item Sharafaldin, Iman, Arash Habibi Lashkari, and Ali A. Ghorbani. “Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.” \emph{Proceedings of ICISSP}, 2018, pp. 108--116. \url{https://www.scitepress.org/papers/2018/66398/66398.pdf}.
@@ -289,5 +310,6 @@ Docker Compose & Local Elasticsearch and Kibana environment definition \\\bottom
 \item Project artifact: \texttt{05\_evaluation\_and\_comparison.ipynb}, evaluation modules, and saved held-out test outputs. Repository artifacts supplied with this report.
 \item Project artifacts: \texttt{06\_enhancements.ipynb}, \texttt{07\_demo\_and\_impact.ipynb}, \texttt{src/export\_to\_kibana.py}, and \texttt{dashboard/docker-compose.yml}; saved notebook outputs and Kibana screenshots supplied with this report.
 \item Internship brief supplied for this work, defining the requested scope and optional AutoEncoder activity.
+\item XGBoost developers, “Introduction to Boosted Trees,” official XGBoost documentation. \url{https://xgboost.readthedocs.io/en/stable/tutorials/model.html}.
 \end{enumerate}
 \end{document}

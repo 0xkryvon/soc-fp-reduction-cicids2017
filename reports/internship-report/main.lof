@@ -6,9 +6,9 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces CICIDS2017 class distribution after cleaning. The horizontal axis is logarithmic.}}{9}{figure.3.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Experimental workflow from source data to SIEM visualization.}}{11}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Kibana Lens visualization comparing predicted alert counts across the four detectors.}}{12}{figure.4.2}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Experimental workflow from source data to SIEM visualization.}}{12}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Kibana Lens visualization comparing predicted alert counts across the four detectors.}}{13}{figure.4.2}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Held-out predicted-alert volumes split into true positives and false positives.}}{15}{figure.5.1}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Row-normalized confusion matrices on the held-out test set. Rows are normalized by actual class; cell labels show counts and row percentages.}}{16}{figure.5.2}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Held-out predicted-alert volumes split into true positives and false positives.}}{16}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Row-normalized confusion matrices on the held-out test set. Rows are normalized by actual class; cell labels show counts and row percentages.}}{17}{figure.5.2}%
 \addvspace {10\p@ }

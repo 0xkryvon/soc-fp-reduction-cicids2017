@@ -25,16 +25,16 @@
 \contentsline {subsection}{\numberline {3.3.2}Unsupervised anomaly detection}{10}{subsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}Rule-based detection}{10}{subsection.3.3.3}%
 \contentsline {section}{\numberline {3.4}Evaluation protocol and metrics}{10}{section.3.4}%
-\contentsline {chapter}{\numberline {4}Prototype Implementation}{11}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Software architecture}{11}{section.4.1}%
-\contentsline {section}{\numberline {4.2}SIEM visualization integration}{11}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Enhancement and demonstration notebooks}{13}{section.4.3}%
-\contentsline {chapter}{\numberline {5}Results, Discussion, and Limitations}{14}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Supervised model results}{14}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Held-out test comparison}{14}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Indicative analyst workload estimate}{16}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Limitations}{16}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Future work}{17}{section.5.5}%
-\contentsline {chapter}{General Conclusion}{18}{chapter*.7}%
-\contentsline {chapter}{\numberline {A}Project Technologies and Deliverables}{19}{appendix.A}%
-\contentsline {chapter}{References}{20}{appendix*.8}%
+\contentsline {chapter}{\numberline {4}Prototype Implementation}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Software architecture}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}SIEM visualization integration}{12}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Enhancement and demonstration notebooks}{14}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Results, Discussion, and Limitations}{15}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Supervised model results}{15}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Held-out test comparison}{15}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Indicative analyst workload estimate}{17}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Limitations}{18}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Future work}{18}{section.5.5}%
+\contentsline {chapter}{General Conclusion}{19}{chapter*.7}%
+\contentsline {chapter}{\numberline {A}Project Technologies and Deliverables}{20}{appendix.A}%
+\contentsline {chapter}{References}{21}{appendix*.8}%
